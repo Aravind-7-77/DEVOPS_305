@@ -1,0 +1,104 @@
+[
+  {
+    "intent": "greeting",
+    "patterns": [
+      "Good to see you assistant",
+      "Hello there knowledge bot",
+      "Hi, I have a question",
+      "Greetings to the chatbot",
+      "Hey, are you available",
+      "Good morning AI helper",
+      "Good afternoon assistant",
+      "Good evening chatbot",
+      "Hello, let us begin",
+      "Hi there, ready to learn",
+      "Hey bot, can we start",
+      "A warm hello to you"
+    ]
+  },
+  {
+    "intent": "small_talk",
+    "patterns": [
+      "I appreciate your help today",
+      "You explained that very clearly",
+      "That was a useful answer",
+      "Thanks for helping with my studies",
+      "You are a helpful learning assistant",
+      "I like this chatbot project",
+      "That answer was interesting",
+      "You are doing a good job",
+      "I am glad you could help",
+      "This conversation is useful",
+      "Your explanation made sense",
+      "I enjoyed learning about this"
+    ]
+  },
+  {
+    "intent": "domain_question",
+    "patterns": [
+      "Describe how a perceptron makes a prediction",
+      "Why do machine learning models use data augmentation",
+      "How can feature scaling affect a classifier",
+      "What does a learning rate control during optimization",
+      "Explain the purpose of a validation dataset",
+      "How is a decision tree used for classification",
+      "What is the role of an embedding vector",
+      "Why are precision and recall both useful metrics",
+      "How can regularization reduce model complexity",
+      "What happens during a forward pass in a neural network",
+      "Explain how clustering groups similar records",
+      "When would a developer use named entity recognition"
+    ]
+  },
+  {
+    "intent": "follow_up",
+    "patterns": [
+      "Could you expand on your last explanation",
+      "Please explain that idea in simpler words",
+      "Can you show one more example",
+      "What is the next step in that process",
+      "Could you compare those two concepts",
+      "Please continue discussing this subject",
+      "Can you break that answer into steps",
+      "What is the reason behind that result",
+      "Would you clarify the previous point",
+      "Can you provide a practical use case",
+      "How does that connect to the earlier topic",
+      "Please give me more detail about it"
+    ]
+  },
+  {
+    "intent": "memory_query",
+    "patterns": [
+      "Can you repeat the question I asked earlier",
+      "What topic did we discuss most recently",
+      "Do you know the name I told you",
+      "Please list my recent questions",
+      "What was the subject of my previous message",
+      "Have I asked you about machine learning before",
+      "Remind me what we talked about last",
+      "Which name is saved in my profile",
+      "What did I ask at the beginning of this chat",
+      "Can you recall our last discussion",
+      "Show me the questions from this conversation",
+      "Do you remember anything about my profile"
+    ]
+  },
+  {
+    "intent": "goodbye",
+    "patterns": [
+      "I am signing off for now",
+      "That is all for this session",
+      "I will talk to you another time",
+      "Thanks, I am leaving now",
+      "End our conversation here please",
+      "I need to go, goodbye",
+      "Until next time assistant",
+      "I have finished asking questions",
+      "See you in my next study session",
+      "Please close this chat for now",
+      "I am done, have a nice day",
+      "Farewell and thanks for the help"
+    ]
+  }
+]

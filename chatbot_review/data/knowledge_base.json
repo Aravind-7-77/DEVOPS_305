@@ -1,0 +1,386 @@
+[
+  {
+    "topic": "AI vs ML vs DL",
+    "questions": [
+      "What is the difference between AI, Machine Learning, and Deep Learning?",
+      "Explain AI vs ML vs DL",
+      "How do Artificial Intelligence, Machine Learning, and Deep Learning relate to each other?"
+    ],
+    "answer": "Artificial Intelligence is the broad umbrella concept of machines performing tasks that typically require human intelligence. Machine Learning is a subset of AI where systems learn patterns from data without being explicitly programmed. Deep Learning is a specialized branch of ML utilizing multi-layered artificial neural networks inspired by the human brain.",
+    "example": "AI is the broad goal of self-driving cars, ML provides the predictive algorithms for braking distance, and DL uses convolutional neural networks to identify pedestrians in camera feeds.",
+    "related_topic": "Artificial Neural Networks",
+    "id": "1045debd-0cce-5b6e-8260-afc53edd3fd7"
+  },
+  {
+    "topic": "Supervised Learning",
+    "questions": [
+      "What is supervised learning?",
+      "Explain supervised machine learning with examples",
+      "How does supervised learning work with labeled data?"
+    ],
+    "answer": "Supervised learning is a machine learning paradigm where the algorithm is trained on labeled data containing input-output pairs. The model learns a mathematical mapping function from inputs to targets so it can accurately predict outputs for unseen data. The two primary tasks in supervised learning are classification for discrete labels and regression for continuous values.",
+    "example": "Spam email classification where emails are labeled as 'Spam' or 'Not Spam', or predicting house prices based on features like square footage and location.",
+    "related_topic": "Unsupervised Learning",
+    "id": "3b4563e5-1bfa-5ef1-a88f-8c3030cfd574"
+  },
+  {
+    "topic": "Unsupervised Learning",
+    "questions": [
+      "What is unsupervised learning?",
+      "Explain unsupervised machine learning",
+      "How does unsupervised learning find patterns without labels?"
+    ],
+    "answer": "Unsupervised learning trains algorithms on unlabeled datasets without pre-existing target outputs or human supervision. The model identifies hidden patterns, intrinsic groupings, or structural representations inherent within the raw input features. Common techniques include clustering, dimensionality reduction, and anomaly detection.",
+    "example": "Customer market segmentation using K-Means clustering to discover distinct purchasing groups without prior categorization.",
+    "related_topic": "Supervised Learning",
+    "id": "65dbf52e-e4d7-5fa9-8bc2-5bebbeaca12d"
+  },
+  {
+    "topic": "Reinforcement Learning",
+    "questions": [
+      "What is reinforcement learning?",
+      "Explain reinforcement learning with agent and reward",
+      "How does RL train through trial and error?"
+    ],
+    "answer": "Reinforcement Learning (RL) is a goal-oriented framework where an autonomous agent learns optimal behaviors through sequential interaction with an environment. The agent observes states, takes actions, and receives scalar rewards or penalties based on outcomes. Its mathematical objective is to discover a policy that maximizes cumulative discounted future rewards over time.",
+    "example": "DeepMind's AlphaGo learning championship-level Go play by playing millions of games against itself and optimizing reward for winning.",
+    "related_topic": "Supervised Learning",
+    "id": "99301aee-54ea-526d-9376-53243324fadd"
+  },
+  {
+    "topic": "Overfitting and Underfitting",
+    "questions": [
+      "What is overfitting and underfitting?",
+      "Explain overfitting in machine learning models",
+      "How do you prevent overfitting in ML?"
+    ],
+    "answer": "Overfitting occurs when a model learns the training data and background noise too well, resulting in high training accuracy but poor generalization to unseen data. Underfitting happens when a model is overly simplistic and fails to capture the underlying data patterns even on the training set. A well-tuned model balances this trade-off to achieve high generalization performance.",
+    "example": "A polynomial regression model of degree 20 memorizing every single point including noise, failing drastically when predicting on new test coordinates.",
+    "related_topic": "Regularization",
+    "id": "7bcd5adb-fe23-5d88-aebd-8d7884e5bc81"
+  },
+  {
+    "topic": "Train Test Split",
+    "questions": [
+      "What is train test split?",
+      "Why do we split data into training and testing sets?",
+      "Explain training set versus testing set ratio"
+    ],
+    "answer": "Train-test split is an evaluation technique where a dataset is partitioned into distinct subsets: one for model training and one for independent testing. This separation prevents data leakage and ensures that the reported performance metrics reflect real-world generalization capability. Common partition ratios include 80/20 or 70/30 split distributions.",
+    "example": "Using scikit-learn's train_test_split() to hold out 20% of customer churn records strictly for evaluating final test accuracy.",
+    "related_topic": "Cross-Validation",
+    "id": "096c4856-6826-540d-b595-634e9c515079"
+  },
+  {
+    "topic": "Accuracy, Precision and Recall",
+    "questions": [
+      "What is the difference between accuracy, precision, and recall?",
+      "Explain precision vs recall",
+      "When should precision or recall be prioritized over accuracy?"
+    ],
+    "answer": "Accuracy measures the ratio of all correct predictions to the total number of evaluated samples. Precision calculates how many of the positively predicted instances were actually correct, focusing on minimizing false positives. Recall evaluates how many of the actual positive cases were correctly captured by the model, focusing on minimizing false negatives.",
+    "example": "In medical disease screening, high recall is vital to ensure no sick patient is missed (false negative), even if false positives slightly increase.",
+    "related_topic": "Confusion Matrix",
+    "id": "b8020bd4-14c6-5762-a6c9-dfbcbd56591f"
+  },
+  {
+    "topic": "Confusion Matrix",
+    "questions": [
+      "What is a confusion matrix?",
+      "Explain the confusion matrix with TP, FP, TN, and FN",
+      "How do you interpret a confusion matrix in classification?"
+    ],
+    "answer": "A confusion matrix is a tabular layout that summarizes the detailed performance of a classification model across test records. It cross-tabulates actual ground truth labels against predicted classes across True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN). This matrix serves as the foundation for computing precision, recall, specificity, and F1-score.",
+    "example": "A 2x2 grid showing 90 actual spam emails correctly blocked (TP), 5 legitimate emails wrongly marked spam (FP), and 3 spam emails missed (FN).",
+    "related_topic": "Accuracy, Precision and Recall",
+    "id": "9803f219-f6f8-578a-802d-57589296cfef"
+  },
+  {
+    "topic": "Artificial Neural Networks",
+    "questions": [
+      "What is an Artificial Neural Network?",
+      "How do neural networks work?",
+      "Explain artificial neurons, weights, and layers in ANNs"
+    ],
+    "answer": "An Artificial Neural Network (ANN) is a computational model inspired by biological brain circuitry, organized into input, hidden, and output layers of interconnected artificial neurons. Each connection carries a weight and bias that scales the passing signal, followed by a non-linear activation function. Through iterative forward passes and backpropagation, weights adapt to approximate complex non-linear functions.",
+    "example": "A multi-layer perceptron (MLP) mapping 784 pixel intensity inputs to 10 output digit categories for MNIST handwritten digit recognition.",
+    "related_topic": "Gradient Descent",
+    "id": "b1dd9172-cd1f-582b-ac49-b84d46cd0f9e"
+  },
+  {
+    "topic": "Gradient Descent",
+    "questions": [
+      "What is gradient descent?",
+      "How does gradient descent optimize weights in machine learning?",
+      "Explain learning rate and gradient descent optimization"
+    ],
+    "answer": "Gradient descent is a first-order iterative optimization algorithm used to minimize a model's loss or cost function. It calculates the partial derivatives (gradients) of the loss with respect to each model parameter and adjusts weights in the opposite direction of the gradient. The learning rate hyperparameter controls the step size taken towards the minimum at each iteration.",
+    "example": "A linear regression model adjusting its slope parameter step-by-step down the parabolic Mean Squared Error curve until the lowest error is reached.",
+    "related_topic": "Loss Functions",
+    "id": "83906c9a-d658-5fec-8cdb-0c037928aca7"
+  },
+  {
+    "topic": "Loss Functions",
+    "questions": [
+      "What is a loss function?",
+      "Explain cost function vs loss function in machine learning",
+      "What are common loss functions for regression and classification?"
+    ],
+    "answer": "A loss function quantifies the mathematical difference between a model's predicted output and the true ground-truth target for individual samples. The cost function aggregates this loss across the entire training dataset to guide optimization algorithms like gradient descent. Regression tasks frequently use Mean Squared Error (MSE), while classification models utilize Cross-Entropy loss.",
+    "example": "Binary Cross-Entropy penalizing confident but wrong probabilities heavily when classifying credit card fraud.",
+    "related_topic": "Gradient Descent",
+    "id": "2982177f-68e4-5efb-89ce-d0b5140b23bd"
+  },
+  {
+    "topic": "Activation Functions",
+    "questions": [
+      "What is an activation function in neural networks?",
+      "Why are activation functions needed in deep learning?",
+      "Explain ReLU, Sigmoid, and Softmax activation functions"
+    ],
+    "answer": "An activation function introduces non-linearity into a neural network's node output, enabling the network to learn intricate patterns beyond simple linear combinations. Without non-linear activation, any multi-layer neural network collapses mathematically into an ordinary single-layer linear model. Popular activation functions include ReLU for hidden layers, Sigmoid for binary probabilities, and Softmax for multi-class distributions.",
+    "example": "Using ReLU (f(x) = max(0, x)) in hidden layers to allow efficient training without vanishing gradients on positive inputs.",
+    "related_topic": "Artificial Neural Networks",
+    "id": "eddb524d-4a6b-5e8d-91a6-c9784210c6dc"
+  },
+  {
+    "topic": "Hyperparameters",
+    "questions": [
+      "What are hyperparameters in machine learning?",
+      "Explain the difference between model parameters and hyperparameters",
+      "How do you tune hyperparameters in ML models?"
+    ],
+    "answer": "Hyperparameters are external configuration settings established by the engineer before training begins, which govern the model learning process itself. In contrast, regular model parameters (like internal weights and biases) are learned automatically from data during training iterations. Common hyperparameters include the learning rate, number of hidden layers, regularization penalty C, and batch size.",
+    "example": "GridSearchCV testing combinations of C values [0.1, 1, 10] and kernel types ['linear', 'rbf'] for a Support Vector Machine.",
+    "related_topic": "Cross-Validation",
+    "id": "b7ae742e-67b1-5604-af54-f81f9c9240d8"
+  },
+  {
+    "topic": "Feature Engineering",
+    "questions": [
+      "What is feature engineering?",
+      "Why is feature engineering important in machine learning?",
+      "Give examples of feature extraction and feature engineering"
+    ],
+    "answer": "Feature engineering is the process of selecting, transforming, combining, and creating relevant numerical attributes from raw data to enhance machine learning model performance. It bridges the gap between raw unstructured inputs and the algorithmic requirements of machine learning estimators. Effective feature engineering often yields greater accuracy gains than switching to more complex algorithms.",
+    "example": "Extracting 'Day of Week' and 'Is_Weekend' flags from a raw timestamp column to better forecast retail store foot traffic.",
+    "related_topic": "TF-IDF",
+    "id": "4c4616fb-a556-5365-a1f9-763f2be3aa16"
+  },
+  {
+    "topic": "Cross-Validation",
+    "questions": [
+      "What is cross-validation?",
+      "Explain k-fold cross validation in machine learning",
+      "Why is cross-validation better than a single train test split?"
+    ],
+    "answer": "Cross-validation is a statistical resampling procedure used to evaluate machine learning models on limited datasets and prevent evaluation variance. In k-fold cross-validation, the dataset is randomly partitioned into k equal folds; the model is trained on k-1 folds and validated on the remaining fold, repeating k times. The overall performance is the arithmetic average across all k validation rounds.",
+    "example": "5-fold cross-validation training on 4 folds (80%) and testing on 1 fold (20%) across 5 rotations to get a reliable mean accuracy score.",
+    "related_topic": "Train Test Split",
+    "id": "962624ac-83f0-569b-a709-56aa3d2f9873"
+  },
+  {
+    "topic": "Regularization",
+    "questions": [
+      "What is regularization in machine learning?",
+      "Explain L1 Lasso and L2 Ridge regularization",
+      "How does regularization reduce overfitting?"
+    ],
+    "answer": "Regularization is a technique that penalizes excessive model complexity by adding a penalty term to the optimization loss function. L1 regularization (Lasso) adds the absolute sum of coefficients, driving non-essential feature weights to zero for feature selection. L2 regularization (Ridge) adds the squared sum of weights, shrinking parameter magnitudes smoothly to maintain stability.",
+    "example": "Adding an L2 penalty to logistic regression to prevent any single word token from dominating predictions.",
+    "related_topic": "Overfitting and Underfitting",
+    "id": "5e3c8c3b-1639-5ddb-9a3e-86742295da4a"
+  },
+  {
+    "topic": "Transfer Learning",
+    "questions": [
+      "What is transfer learning?",
+      "How does transfer learning work in NLP and Computer Vision?",
+      "What are the benefits of using pre-trained models?"
+    ],
+    "answer": "Transfer learning is a machine learning methodology where knowledge gained from solving one large-scale task is applied to a different but related target problem. Instead of training deep neural architectures from scratch with massive data and compute, a pre-trained model is fine-tuned on a smaller domain-specific dataset. This substantially reduces training time, computational cost, and required training data volume.",
+    "example": "Fine-tuning a pre-trained BERT model on clinical health records to classify medical triage notes with just a few hundred labeled samples.",
+    "related_topic": "Transformers and Attention",
+    "id": "94f52362-79eb-517a-8e48-3cffd0fc7d34"
+  },
+  {
+    "topic": "Natural Language Processing (NLP)",
+    "questions": [
+      "What is NLP?",
+      "What is Natural Language Processing?",
+      "Explain NLP and how computers understand human language"
+    ],
+    "answer": "Natural Language Processing (NLP) is a multidisciplinary domain uniting computer science, artificial intelligence, and computational linguistics to enable computers to comprehend, interpret, and generate human language. It converts unstructured textual or speech data into structured mathematical representations suitable for machine learning. Core applications encompass machine translation, text classification, question answering, and conversational chatbots.",
+    "example": "Google Translate taking French text, parsing syntactic dependencies, mapping semantic embeddings, and generating fluent English output.",
+    "related_topic": "Tokenization",
+    "id": "fad451e3-c88e-5f41-9181-c72b302cb143"
+  },
+  {
+    "topic": "Tokenization",
+    "questions": [
+      "What is tokenization in NLP?",
+      "Explain word tokenization and sentence tokenization",
+      "Why is tokenization the first step in text preprocessing?"
+    ],
+    "answer": "Tokenization is the foundational NLP preprocessing step of segmenting a continuous stream of raw text into smaller discrete linguistic units called tokens. These units are typically individual words, punctuation marks, subwords, or whole sentences. Tokenization provides the standard lexical items required for subsequent vocabulary construction, filtering, and numerical vectorization.",
+    "example": "Tokenizing 'AI is amazing!' yields the four tokens ['AI', 'is', 'amazing', '!'].",
+    "related_topic": "Stemming vs Lemmatization",
+    "id": "15f5db48-49ce-53f6-881a-48943c324820"
+  },
+  {
+    "topic": "Stemming vs Lemmatization",
+    "questions": [
+      "What is the difference between stemming and lemmatization?",
+      "Explain stemming vs lemmatization in NLP",
+      "Which is better, Porter Stemmer or WordNet Lemmatizer?"
+    ],
+    "answer": "Stemming is a fast, rule-based heuristic technique that strips word prefixes and suffixes, often yielding non-dictionary stems (e.g., 'studies' becomes 'studi'). Lemmatization utilizes vocabulary databases and morphological analysis to reduce inflected words to their valid linguistic base form, known as the lemma (e.g., 'studies' becomes 'study'). While lemmatization requires part-of-speech context and more compute, it preserves semantic correctness.",
+    "example": "For the word 'better', stemming outputs 'better', whereas lemmatization with adjective POS tagging correctly resolves to 'good'.",
+    "related_topic": "Tokenization",
+    "id": "9dfe10f9-4c77-5860-9944-3f486b5f2486"
+  },
+  {
+    "topic": "Stop Words",
+    "questions": [
+      "What are stop words in NLP?",
+      "Why do we remove stop words in text preprocessing?",
+      "Give examples of stop words in English"
+    ],
+    "answer": "Stop words are high-frequency words in a language (such as 'is', 'the', 'at', 'which', 'and') that provide grammatical structure but carry minimal domain-specific semantic value. In text classification and information retrieval, filtering them out reduces feature dimensionality and prevents common functional words from overshadowing meaningful content terms. However, in tasks like sentiment nuance or machine translation, stop words are often preserved.",
+    "example": "Removing stop words from 'The quick brown fox is running over the fence' yields ['quick', 'brown', 'fox', 'running', 'fence'].",
+    "related_topic": "TF-IDF",
+    "id": "32d79d8b-3951-5afe-b7f5-54a1877e3720"
+  },
+  {
+    "topic": "Bag of Words (BoW)",
+    "questions": [
+      "What is the Bag of Words model?",
+      "Explain Bag of Words representation in NLP",
+      "What are the limitations of Bag of Words?"
+    ],
+    "answer": "Bag of Words (BoW) is a classic text representation model that represents text as an unordered multiset of word occurrences, disregarding grammar and word order. A fixed vocabulary is created across the document collection, and each document is converted into a vector where each index counts the occurrences of that vocabulary term. Its primary weaknesses are high sparsity and the complete loss of word sequence context.",
+    "example": "Documents 'I like dogs' and 'Dogs like cats' represented as frequency vectors across vocabulary ['cats', 'dogs', 'i', 'like'].",
+    "related_topic": "TF-IDF",
+    "id": "3f477ff5-8211-5642-8809-3da8ab9fc94c"
+  },
+  {
+    "topic": "TF-IDF",
+    "questions": [
+      "What is TF-IDF in NLP?",
+      "How does TF-IDF calculate term weights?",
+      "Explain Term Frequency and Inverse Document Frequency"
+    ],
+    "answer": "TF-IDF (Term Frequency-Inverse Document Frequency) is a numerical statistical measure that quantifies how important a word is to a specific document within a broader collection. Term Frequency (TF) measures how often a word appears in a target document, while Inverse Document Frequency (IDF) penalizes words that appear ubiquitously across many documents. High TF-IDF weights highlight distinctive keywords that define the document's unique subject matter.",
+    "example": "In a corpus of AI articles, the term 'neural' has high TF-IDF in a deep learning article, while common words like 'paper' have low IDF scores.",
+    "related_topic": "Cosine Similarity",
+    "id": "7da1a4d4-d8c3-58b5-b082-ab2be0ca95ab"
+  },
+  {
+    "topic": "Word Embeddings",
+    "questions": [
+      "What are word embeddings?",
+      "Explain word embeddings like Word2Vec and GloVe",
+      "How do word vectors capture semantic meaning?"
+    ],
+    "answer": "Word embeddings are dense, low-dimensional continuous vector representations where words with similar semantic meanings are positioned close together in vector space. Unlike sparse high-dimensional Bag of Words vectors, embeddings capture nuanced semantic and syntactic relationships learned from large unannotated text corpora. Famous embedding algorithms include Word2Vec, GloVe, and FastText.",
+    "example": "Vector arithmetic where vector('King') - vector('Man') + vector('Woman') ≈ vector('Queen').",
+    "related_topic": "Cosine Similarity",
+    "id": "d88daeeb-7140-500c-830d-2a99608b7095"
+  },
+  {
+    "topic": "Cosine Similarity",
+    "questions": [
+      "What is cosine similarity in NLP?",
+      "How does cosine similarity measure text similarity?",
+      "Explain the formula for cosine similarity between two vectors"
+    ],
+    "answer": "Cosine similarity measures the similarity between two non-zero vectors by calculating the cosine of the angle between them in an inner product space. It is calculated as the dot product of vectors divided by the product of their Euclidean lengths, bounding values between -1 and 1 (or 0 and 1 for non-negative TF-IDF). Because it evaluates directional orientation rather than vector magnitude, document length differences do not distort similarity.",
+    "example": "Comparing a user search query vector against knowledge base question vectors to identify the most semantically aligned answer.",
+    "related_topic": "TF-IDF",
+    "id": "bfdfbed6-2c9f-5169-98c7-958b7ecc8bc3"
+  },
+  {
+    "topic": "Part-of-Speech (POS) Tagging",
+    "questions": [
+      "What is POS tagging in NLP?",
+      "Explain Part-of-Speech tagging with examples",
+      "Why is POS tagging useful in text processing?"
+    ],
+    "answer": "Part-of-Speech (POS) tagging is the automated process of labeling each word token in a text with its syntactic grammatical category based on its definition and context. Standard tags include nouns, verbs, adjectives, adverbs, and pronouns, commonly mapped using annotation schemes like the Penn Treebank. POS tagging is essential for syntactic parsing, lemmatization ambiguity resolution, and voice synthesis.",
+    "example": "Tagging 'Book that flight' marks 'Book' as a Verb (VB), whereas 'Read that book' marks 'book' as a Noun (NN).",
+    "related_topic": "Named Entity Recognition (NER)",
+    "id": "093ed6e0-f799-5d7f-a5e7-38eec73e3389"
+  },
+  {
+    "topic": "Named Entity Recognition (NER)",
+    "questions": [
+      "What is Named Entity Recognition (NER)?",
+      "Explain NER and entity extraction in NLP",
+      "Give examples of named entities recognized by NLP models"
+    ],
+    "answer": "Named Entity Recognition (NER) is an information extraction subtask that identifies and classifies key elements in unstructured text into predefined semantic categories. Typical target entities include persons, organizations, geopolitical locations, temporal expressions, quantities, and monetary values. NER systems utilize sequence labeling algorithms such as Conditional Random Fields (CRFs) or transformer-based classifiers.",
+    "example": "Extracting from 'Sundar Pichai visited Google in California in 2024': [Sundar Pichai: PERSON], [Google: ORG], [California: LOC], [2024: DATE].",
+    "related_topic": "Part-of-Speech (POS) Tagging",
+    "id": "ec0867d5-6ea4-580b-9179-3b666ee6e8dc"
+  },
+  {
+    "topic": "Sentiment Analysis",
+    "questions": [
+      "What is sentiment analysis?",
+      "How do NLP models perform opinion mining and sentiment classification?",
+      "Explain positive, negative, and neutral sentiment detection"
+    ],
+    "answer": "Sentiment analysis, also known as opinion mining, is the computational determination of subjective emotional tone, attitude, and polarity expressed within text. Algorithms classify text into polarity buckets such as positive, negative, or neutral, or provide fine-grained aspect-based sentiment ratings. Approaches range from lexicon-based keyword counters like VADER to fine-tuned machine learning and transformer models.",
+    "example": "Analyzing customer restaurant reviews: 'The pasta was divine, but service was horrible' yielding aspect-level positive food and negative service sentiments.",
+    "related_topic": "Natural Language Processing (NLP)",
+    "id": "eeabecbe-3135-5a88-9783-c8c8cc12315a"
+  },
+  {
+    "topic": "Transformers and Attention",
+    "questions": [
+      "What is the Transformer architecture in NLP?",
+      "Explain the Self-Attention mechanism in Transformers",
+      "Why did Transformers replace RNNs and LSTMs?"
+    ],
+    "answer": "The Transformer is a deep learning architecture introduced in 'Attention Is All You Need' that processes entire text sequences simultaneously via self-attention mechanisms. Self-attention enables the model to weigh the contextual importance of all other words in a sequence dynamically regardless of distance. By replacing recurrent sequential connections with parallel computation, Transformers unlocked the modern era of Large Language Models.",
+    "example": "In 'The animal didn't cross the street because it was too tired', self-attention calculates that 'it' strongly attends to 'animal' rather than 'street'.",
+    "related_topic": "Transfer Learning",
+    "id": "1127e0a5-58b3-516d-930f-233c1161baa4"
+  },
+  {
+    "topic": "Chatbots and Conversational AI",
+    "questions": [
+      "What is a chatbot in artificial intelligence?",
+      "How do conversational AI and chatbots work?",
+      "Explain rule-based vs NLP retrieval vs generative chatbots"
+    ],
+    "answer": "A chatbot is a software application designed to simulate human dialogue via spoken or written conversational interfaces. Architectural paradigms include rule-based pattern matchers, retrieval-based chatbots utilizing TF-IDF and similarity metrics, and generative Large Language Models. Modern conversational systems integrate natural language understanding, intent recognition, dialogue state management, and memory tracking.",
+    "example": "Customer support chatbots answering warranty FAQs via retrieval, while booking return appointments through dialogue state tracking.",
+    "related_topic": "Intent Recognition",
+    "id": "4d2c37d2-45d9-5636-819c-0fe6cfe5050e"
+  },
+  {
+    "topic": "Intent Recognition",
+    "questions": [
+      "What is intent recognition in chatbots?",
+      "How do chatbots classify user intent?",
+      "Explain intent classification using machine learning"
+    ],
+    "answer": "Intent recognition is the classification task of interpreting the underlying objective, purpose, or goal of a user's conversational message. A text classification model (such as Logistic Regression or SVM over TF-IDF vectors) maps user utterances into defined semantic intent labels like 'greeting', 'domain_question', or 'goodbye'. Correct intent detection allows conversational systems to route user requests to appropriate specialized processing pipelines.",
+    "example": "Classifying 'Can you explain overfitting to me?' as the 'domain_question' intent with high probability, triggering knowledge retrieval.",
+    "related_topic": "Chatbots and Conversational AI",
+    "id": "efa4f036-ad5f-5d0b-a438-29fe7c215be5"
+  },
+  {
+    "id": "f77fd8ce-4eb0-530d-8559-562236b3d684",
+    "topic": "AI",
+    "questions": [
+      "tell me about AI",
+      "AI means",
+      "About AI"
+    ],
+    "answer": "AI is the intelligance by the machine which can do the human work in speed without human",
+    "example": "machine learning models are AI workflows which recognize patterns",
+    "related_topic": "AI vs ML vs DL"
+  }
+]

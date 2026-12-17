@@ -1,0 +1,69 @@
+{
+  "last_training": {
+    "timestamp": "2026-10-24 11:03:16",
+    "accuracy": 0.7407,
+    "precision": 0.8056,
+    "recall": 0.7407,
+    "f1_score": 0.7212,
+    "labels": [
+      "domain_question",
+      "follow_up",
+      "goodbye",
+      "greeting",
+      "memory_query",
+      "small_talk"
+    ],
+    "confusion_matrix": [
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "evaluation_examples": 27
+  },
+  "dismissed_questions": []
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "intent": "greeting",
+    "patterns": [
+      "Hello, nice to meet you",
+      "Good day, chatbot",
+      "Hey assistant, let us talk",
+      "Hi there, I am ready"
+    ]
+  },
+  {
+    "intent": "small_talk",
+    "patterns": [
+      "You have been very helpful",
+      "I enjoyed that explanation",
+      "Thanks for being patient",
+      "That makes this topic easier"
+    ]
+  },
+  {
+    "intent": "domain_question",
+    "patterns": [
+      "How does a validation set help train a model",
+      "Explain why we scale numerical features",
+      "What information does an embedding represent",
+      "How does regularization influence learning"
+    ]
+  },
+  {
+    "intent": "follow_up",
+    "patterns": [
+      "Can you explain the previous response further",
+      "Give a real world example of this",
+      "Could you make that comparison clearer",
+      "What else should I know about the topic"
+    ]
+  },
+  {
+    "intent": "memory_query",
+    "patterns": [
+      "What did we discuss earlier today",
+      "Tell me the last question I sent",
+      "What user name do you have stored",
+      "Can you recall my earlier topic"
+    ]
+  },
+  {
+    "intent": "goodbye",
+    "patterns": [
+      "I will end the session now",
+      "Catch you later assistant",
+      "This is where I leave the chat",
+      "Bye for today and take care"
+    ]
+  }
+]

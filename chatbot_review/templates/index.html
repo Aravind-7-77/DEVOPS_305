@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>          
+  <meta charset="UTF-8">     
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLP Knowledge Assistant</title>
+  <meta name="description" content="NLP Knowledge Assistant: a local knowledge assistant built with Flask, NLTK, scikit-learn, and SQLite for college project review.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-theme="dark" data-username="{{ username }}">
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a8 8 0 0 0-8 8c0 3.3 2 6.2 5 7.4V20a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2.6c3-1.2 5-4.1 5-7.4a8 8 0 0 0-8-8z"></path>
+            <line x1="9.5" y1="9" x2="9.51" y2="9"></line>
+            <line x1="14.5" y1="9" x2="14.51" y2="9"></line>
+            <path d="M9 13a3 3 0 0 0 6 0"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">NLP Knowledge Assistant</h1>
+          <span class="brand-subtitle"> &bull; 100% Offline</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="nav-tab active" data-tab="chat-tab" id="tab-btn-chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Chat</span>
+        </button>
+        <button class="nav-tab" data-tab="workflow-tab" id="tab-btn-workflow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>Text Processing</span>
+        </button>
+        <button class="nav-tab" data-tab="history-tab" id="tab-btn-history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>History</span>
+        </button>
+        <button class="nav-tab" data-tab="analytics-tab" id="tab-btn-analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-tab" data-tab="about-tab" id="tab-btn-about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>About &amp; Domain</span>
+        </button>
+        <button class="nav-tab" data-tab="train-tab" id="tab-btn-train">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v8"></path>
+            <path d="M12 22v-8"></path>
+            <path d="M4.93 4.93l5.66 5.66"></path>
+            <path d="M19.07 19.07l-5.66-5.66"></path>
+            <path d="M2 12h8"></path>
+            <path d="M14 12h8"></path>
+          </svg>
+          <span>Train Assistant</span>
+        </button>
+      </nav>
+
+      <!-- Theme Toggle -->
+      <div class="header-actions">
+        <span class="signed-in-label">Signed in as <strong>{{ username }}</strong></span>
+        <button class="btn btn-secondary btn-sm" id="btn-logout" type="button">Sign out</button>
+        <button class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main class="main-content">
+    <!-- TAB 1: CHAT SCREEN -->
+    <section class="tab-pane active" id="chat-tab">
+      <div class="chat-container">
+        <!-- Chat Toolbar -->
+        <div class="chat-header-bar">
+          <div class="session-info">
+            <span class="status-indicator online"></span>
+            <div>
+              <div class="session-title">AI Knowledge Session</div>
+              <div class="session-status" id="active-user-label">Active User: {{ username }}</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-new-chat" title="Start a fresh conversation">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+          <!-- Initial Welcome Message from Bot -->
+          <div class="message-row bot">
+            <div class="message-avatar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                <circle cx="12" cy="5" r="2"></circle>
+                <path d="M12 7v4"></path>
+                <line x1="8" y1="16" x2="8.01" y2="16"></line>
+                <line x1="16" y1="16" x2="16.01" y2="16"></line>
+              </svg>
+            </div>
+            <div class="message-bubble">
+              <div class="message-meta">
+                <span class="intent-badge badge-greeting">Welcome &bull; Initialized</span>
+                <span class="message-time">Just now</span>
+              </div>
+              <div class="message-text">
+                Hello! I am your <strong>NLP Knowledge Assistant</strong>.<br><br>
+                I can answer questions on <strong>AI, Machine Learning, and NLP</strong>, classify your intents, handle follow-ups, and remember our conversation history.<br><br>
+                Try clicking a question chip below, or ask me anything!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator-row" id="typing-indicator" style="display: none;">
+          <div class="typing-bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Quick Question Chips -->
+        <div class="quick-chips-container">
+          <div class="quick-chips-label">Quick Questions:</div>
+          <div class="quick-chips" id="quick-chips">
+            <button class="chip-btn" data-query="What is NLP?">What is NLP?</button>
+            <button class="chip-btn" data-query="Difference between AI and ML">Difference between AI and ML</button>
+            <button class="chip-btn" data-query="Hello">Hello</button>
+            <button class="chip-btn" data-query="What did I ask before?">What did I ask before?</button>
+          </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form class="chat-input-bar" id="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            class="chat-input"
+            placeholder="Type your question or message (e.g., 'What is Overfitting?', 'My name is Alex')..."
+            autocomplete="off"
+            aria-label="Chat Message Input"
+          />
+          <button type="submit" class="btn btn-primary" id="btn-send" title="Send message (Enter)">
+            <span>Send</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEXT PROCESSING (WORKFLOW VIEW) -->
+    <section class="tab-pane" id="workflow-tab">
+      <div class="workflow-container">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">NLP Text Processing Pipeline</h2>
+            <p class="panel-desc">
+              Inspect the transformation of input text through every stage: NLTK tokenization, stop-word removal,
+              lemmatization, TF-IDF feature weights, Logistic Regression intent recognition, and cosine similarity retrieval.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sentence Inspector Box -->
+        <div class="inspector-card">
+          <label for="inspector-input" class="inspector-label">Test any custom sentence without chatting:</label>
+          <div class="inspector-input-row">
+            <input
+              type="text"
+              id="inspector-input"
+              class="form-control"
+              placeholder="Enter any sentence (e.g., 'How do transformers and attention mechanisms work?')..."
+            />
+            <button class="btn btn-primary" id="btn-analyze-pipeline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Analyze Pipeline</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipeline Timeline -->
+        <div class="pipeline-view" id="pipeline-view">
+          <!-- Populated dynamically by JavaScript -->
+          <div class="empty-state" id="pipeline-empty-state">
+            <div class="empty-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <div class="empty-title">No Sentence Analyzed Yet</div>
+            <div class="empty-subtitle">
+              Send a chat message or enter a sentence in the box above to reveal the sequential 10-stage NLP timeline.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORY SCREEN -->
+    <section class="tab-pane" id="history-tab">
+      <div class="history-container">
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="stat-total-chats">0</div>
+              <div class="stat-label">Total Conversations</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="stat-total-messages">0</div>
+              <div class="stat-label">Total Messages</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="stat-most-asked">None yet</div>
+              <div class="stat-label">Most Asked Topic</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Search & Actions -->
+        <div class="history-controls">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="history-search-input"
+              class="search-input"
+              placeholder="Search conversations by keyword..."
+            />
+          </div>
+          <button class="btn btn-danger btn-sm" id="btn-clear-all-history">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            <span>Clear All History</span>
+          </button>
+        </div>
+
+        <!-- Grouped History List -->
+        <div class="history-list" id="history-list">
+          <div class="empty-state" id="history-empty-state">
+            <div class="empty-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="empty-title">No Chat History Yet</div>
+            <div class="empty-subtitle">Start chatting in the Chat tab. Conversations are stored persistently in SQLite.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ANALYTICS SCREEN -->
+    <section class="tab-pane" id="analytics-tab">
+      <div class="analytics-container">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Chat Analytics</h2>
+            <p class="panel-desc">Understand assistant usage and find questions that may need better knowledge-base coverage. Metrics are based on this user's saved chat interactions.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-refresh-analytics" type="button">Refresh</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="analytics-total-chats">0</div>
+              <div class="stat-label">Conversations</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="analytics-total-messages">0</div>
+              <div class="stat-label">Messages (user + assistant)</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12h8"></path>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="analytics-unanswered">0</div>
+              <div class="stat-label">Unanswered queries</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="stat-details">
+              <div class="stat-value" id="analytics-unanswered-rate">0%</div>
+              <div class="stat-label">Unanswered rate</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="analytics-panel" aria-labelledby="analytics-trend-title">
+          <h3 id="analytics-trend-title">Daily Usage</h3>
+          <p class="analytics-help">User questions and unanswered questions over the last 14 days.</p>
+          <div class="chart-legend" aria-hidden="true">
+            <span><i class="chart-legend-swatch messages"></i>User questions</span>
+            <span><i class="chart-legend-swatch unanswered"></i>Unanswered</span>
+          </div>
+          <div id="analytics-trend-chart" class="analytics-trend-chart" aria-live="polite"></div>
+        </section>
+
+        <div class="analytics-grid">
+          <section class="analytics-panel" aria-labelledby="analytics-topics-title">
+            <h3 id="analytics-topics-title">Frequently Asked Topics</h3>
+            <p class="analytics-help">Topics are counted once per user query.</p>
+            <div id="analytics-topics" class="analytics-bars" aria-live="polite"></div>
+          </section>
+          <section class="analytics-panel" aria-labelledby="analytics-intents-title">
+            <h3 id="analytics-intents-title">Interaction Types</h3>
+            <p class="analytics-help">Distribution of detected intents in user messages.</p>
+            <div id="analytics-intents" class="analytics-bars" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <section class="analytics-panel" aria-labelledby="analytics-unanswered-title">
+          <div class="analytics-panel-header">
+            <div>
+              <h3 id="analytics-unanswered-title">Knowledge-base Improvement Opportunities</h3>
+              <p class="analytics-help">Frequently unanswered questions can indicate missing or poorly matched knowledge.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-analytics-history" type="button">Review History</button>
+          </div>
+          <div id="analytics-unanswered-list" class="analytics-unanswered-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 6: TRAIN ASSISTANT SCREEN -->
+    <section class="tab-pane" id="train-tab">
+      <div class="train-container">
+        <div class="train-header">
+          <h2>Train Assistant</h2>
+          <div class="admin-box">
+            <label for="admin-password-input">Admin Password</label>
+            <input type="password" id="admin-password-input" placeholder="Enter admin password" />
+            <button class="btn btn-primary btn-sm" id="btn-admin-login">Unlock</button>
+          </div>
+        </div>
+
+        <div id="train-admin-content">
+          <div class="train-section-tabs" role="tablist" aria-label="Knowledge base sections">
+            <button class="train-section-tab active" id="kb-list-tab-button" type="button" role="tab" aria-selected="true" aria-controls="kb-list-panel" data-train-panel="kb-list-panel">Knowledge Base List</button>
+            <button class="train-section-tab" id="kb-form-tab-button" type="button" role="tab" aria-selected="false" aria-controls="kb-form-panel" data-train-panel="kb-form-panel">Add / Edit Knowledge</button>
+          </div>
+
+          <section class="train-panel train-section-panel" id="kb-list-panel" role="tabpanel" aria-labelledby="kb-list-tab-button">
+            <div class="train-panel-heading">
+              <div>
+                <h3>Knowledge Base List</h3>
+                <div class="small-meta" id="kb-entry-count">0 entries</div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-kb-entry" type="button">Add Knowledge</button>
+            </div>
+            <div class="search-box small-search">
+              <input type="text" id="kb-search" placeholder="Search entries..." />
+            </div>
+            <div id="kb-table-wrap"></div>
+          </section>
+
+          <section class="train-panel train-section-panel" id="kb-form-panel" role="tabpanel" aria-labelledby="kb-form-tab-button" hidden>
+            <h3 id="kb-form-heading">Add Knowledge Entry</h3>
+            <form id="kb-form">
+              <div class="train-message" id="kb-form-error" role="alert"></div>
+              <input type="hidden" id="kb-id" />
+              <div class="field-group">
+                <label for="kb-topic">Topic</label>
+                <input type="text" id="kb-topic" />
+                <div class="error-text" id="kb-topic-error"></div>
+              </div>
+              <div class="field-group">
+                <label for="kb-questions">Question variations</label>
+                <textarea id="kb-questions" rows="5" placeholder="One per line"></textarea>
+                <small class="small-meta">Add at least 3 ways someone might ask this, including the unanswered question.</small>
+                <div class="error-text" id="kb-questions-error"></div>
+              </div>
+              <div class="field-group">
+                <label for="kb-answer">Answer</label>
+                <textarea id="kb-answer" rows="4"></textarea>
+                <div class="error-text" id="kb-answer-error"></div>
+              </div>
+              <div class="field-group">
+                <label for="kb-example">Example</label>
+                <textarea id="kb-example" rows="3"></textarea>
+                <div class="error-text" id="kb-example-error"></div>
+              </div>
+              <div class="field-group">
+                <label for="kb-related-topic">Related topic</label>
+                <select id="kb-related-topic"></select>
+                <div class="error-text" id="kb-related-error"></div>
+              </div>
+              <div class="train-actions">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="button" class="btn btn-secondary" id="btn-kb-cancel">Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="train-grid training-management-grid">
+            <div class="train-panel">
+              <h3>Unanswered Questions</h3>
+              <p class="analytics-help">Questions without a confident knowledge-base match appear here, along with sample everyday questions to help you try the training workflow. Add an answer to create a knowledge entry; after it saves, the question is removed from this review queue.</p>
+              <div id="unanswered-list"></div>
+            </div>
+
+            <div class="train-panel intent-training-panel">
+              <h3>Intent Examples &amp; Retraining</h3>
+              <div class="field-group">
+                <label for="intent-select">Intent</label>
+                <select id="intent-select"></select>
+              </div>
+              <div id="intent-examples-list"></div>
+              <div class="field-group">
+                <label for="intent-example-input">Add example sentence</label>
+                <input type="text" id="intent-example-input" placeholder="Add a new example" />
+              </div>
+              <div class="train-actions">
+                <button class="btn btn-primary" id="btn-add-intent-example">Add Example</button>
+                <button class="btn btn-primary" id="btn-retrain-model">Retrain Model</button>
+              </div>
+              <div id="training-status"></div>
+            </div>
+          </div>
+
+          <section class="train-panel evaluation-panel" aria-labelledby="evaluation-matrix-title">
+            <h3 id="evaluation-matrix-title">Intent Classifier Evaluation</h3>
+            <p class="analytics-help">Confusion matrix from the stratified validation split. Rows are actual intents; columns are predicted intents.</p>
+            <div id="evaluation-metrics" class="evaluation-metrics"></div>
+            <div id="confusion-matrix" class="table-wrap confusion-matrix-wrap" aria-live="polite">
+              <div class="analytics-empty">Retrain the model to generate its validation confusion matrix.</div>
+            </div>
+          </section>
+
+          <div class="train-panel">
+            <h3>Test Box</h3>
+            <div class="inspector-input-row">
+              <input type="text" id="train-test-input" placeholder="Try a question without saving it to history..." />
+              <button class="btn btn-primary" id="btn-train-test">Test</button>
+            </div>
+            <div id="train-test-results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ABOUT & DOMAIN SCREEN -->
+    <section class="tab-pane" id="about-tab">
+      <div class="about-container">
+        <!-- Overview Banner -->
+        <div class="about-card hero-card">
+          <h2 class="about-heading">NLP Knowledge Assistant</h2>
+          <p class="about-summary">
+            A conversational intelligence system built for college project review that answers queries on
+            <strong>Natural Language Processing, Artificial Intelligence, and Machine Learning</strong>. It classifies user intents
+            via Logistic Regression over TF-IDF features, matches domain questions using Cosine Similarity against a curated knowledge base,
+            and remembers dialogue context and user profile attributes using local SQLite storage—running 100% offline with zero paid APIs.
+          </p>
+          <div class="problem-box">
+            <strong>Problem It Solves:</strong>
+            Traditional rule-based chatbots break when users introduce slight phrasing variations or typos.
+            Conversely, modern commercial LLMs require expensive subscription APIs and active internet connectivity.
+            This project provides an offline, self-contained educational NLP solution with transparent, mathematically explainable components.
+          </div>
+        </div>
+
+        <!-- Domain Section -->
+        <div class="about-card">
+          <h3 class="section-title">Domain Background: NLP, AI &amp; Machine Learning</h3>
+          <p>
+            <strong>Artificial Intelligence (AI)</strong> represents the overarching goal of engineering systems capable of simulating cognitive human tasks.
+            <strong>Machine Learning (ML)</strong> provides the mathematical algorithms that learn models from empirical data.
+            <strong>Natural Language Processing (NLP)</strong> is the crucial bridge enabling machines to parse syntax, disambiguate semantics, and extract intent
+            from human language.
+          </p>
+          <p>
+            <strong>Why this domain:</strong>
+            NLP is foundational to modern conversational interfaces, search engines, and automated knowledge systems.
+            Understanding tokenization, TF-IDF vector spaces, and linear classification equips students with the exact core concepts behind state-of-the-art language technologies.
+          </p>
+        </div>
+
+        <!-- Modular Architecture -->
+        <div class="about-card">
+          <h3 class="section-title">Project Modules</h3>
+          <div class="modules-grid">
+            <div class="module-card">
+              <div class="module-num">01</div>
+              <div class="module-name">User Interaction</div>
+              <div class="module-desc">Single-page responsive web interface with message bubbles, quick-question chips, and theme toggle.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-num">02</div>
+              <div class="module-name">Text Preprocessing</div>
+              <div class="module-desc">NLTK-powered pipeline executing cleaning, tokenization, stop-word removal, and morphological lemmatization.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-num">03</div>
+              <div class="module-name">Intent Recognition</div>
+              <div class="module-desc">Supervised classification utilizing scikit-learn TF-IDF Vectorizer and Logistic Regression across 6 intent classes.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-num">04</div>
+              <div class="module-name">Response Retrieval</div>
+              <div class="module-desc">Cosine similarity question matching over 30+ knowledge base entries with typo tolerance and fallback handling.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-num">05</div>
+              <div class="module-name">Chat History &amp; Memory</div>
+              <div class="module-desc">SQLite persistent storage for conversation transcripts, user profile names, and last-discussed follow-up topics.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-num">06</div>
+              <div class="module-name">Workflow Visualizer</div>
+              <div class="module-desc">Step-by-step sequential inspection view exposing every intermediate vector and transformation in the NLP pipeline.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architecture Diagram (HTML/CSS) -->
+        <div class="about-card">
+          <h3 class="section-title">System Architecture Diagram</h3>
+          <div class="diagram-wrapper">
+            <div class="diagram-flow">
+              <div class="diagram-node node-user">
+                <div class="node-badge">Step 1</div>
+                <div class="node-title">User Query</div>
+                <div class="node-sub">Web UI / Quick Chips</div>
+              </div>
+              <div class="diagram-arrow">&rarr;</div>
+              <div class="diagram-node node-prep">
+                <div class="node-badge">Step 2</div>
+                <div class="node-title">Preprocessing</div>
+                <div class="node-sub">Tokenize &bull; Stopwords &bull; Lemma</div>
+              </div>
+              <div class="diagram-arrow">&rarr;</div>
+              <div class="diagram-node node-intent">
+                <div class="node-badge">Step 3</div>
+                <div class="node-title">Intent Classifier</div>
+                <div class="node-sub">TF-IDF &bull; Logistic Regression</div>
+              </div>
+              <div class="diagram-arrow">&rarr;</div>
+              <div class="diagram-node node-retrieve">
+                <div class="node-badge">Step 4</div>
+                <div class="node-title">Retrieval &amp; Memory</div>
+                <div class="node-sub">Cosine Sim &bull; Context State</div>
+              </div>
+              <div class="diagram-arrow">&rarr;</div>
+              <div class="diagram-node node-response">
+                <div class="node-badge">Step 5</div>
+                <div class="node-title">Response Generator</div>
+                <div class="node-sub">Answer &bull; Example &bull; Related</div>
+              </div>
+            </div>
+            <div class="diagram-storage-connector">
+              <div class="storage-line">&uarr;&darr; Persistent Two-Way Sync &uarr;&darr;</div>
+              <div class="diagram-node node-db">
+                <div class="node-badge">Storage</div>
+                <div class="node-title">SQLite Database (chatbot.db)</div>
+                <div class="node-sub">Conversations &bull; Messages &bull; User Profile Memory</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack & Team Info -->
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 class="section-title">Tech Stack</h3>
+            <ul class="tech-stack-list">
+              <li><strong>Backend:</strong> Python 3.10+, Flask RESTful APIs</li>
+              <li><strong>NLP Engine:</strong> NLTK (Punkt, Stopwords, WordNetLemmatizer)</li>
+              <li><strong>Machine Learning:</strong> scikit-learn (TfidfVectorizer, LogisticRegression, Cosine Similarity)</li>
+              <li><strong>Model Storage:</strong> joblib (binary pipeline serialization)</li>
+              <li><strong>Database:</strong> SQLite3 (native, zero-config relational storage)</li>
+              <li><strong>Frontend:</strong> Semantic HTML5, Custom Vanilla CSS, ES6 JavaScript (Zero external CDNs)</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3 class="section-title">Project Team</h3>
+            <div class="team-cards">
+              <div class="team-card">
+                <div class="team-avatar">S</div>
+                <div>
+                  <div class="team-name">Student Name: [Your Name]</div>
+                  <div class="team-role">Roll Number: [21CS001 / Roll No]</div>
+                  <div class="team-dept">Dept: Computer Science &amp; Engineering</div>
+                </div>
+              </div>
+              <div class="team-card">
+                <div class="team-avatar guide">G</div>
+                <div>
+                  <div class="team-name">Project Guide: [Guide / Faculty Name]</div>
+                  <div class="team-role">Designation: Assistant Professor / Associate Professor</div>
+                  <div class="team-dept">Institution: [College / University Name]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Limitations & Future Scope -->
+        <div class="about-card">
+          <h3 class="section-title">Limitations &amp; Future Scope</h3>
+          <div class="scope-grid">
+            <div class="scope-item">
+              <div class="scope-tag limitation">Limitation</div>
+              <div class="scope-title">Sparse Bag-of-Words Semantics</div>
+              <div class="scope-desc">TF-IDF measures lexical co-occurrence but does not capture deep contextual polysemy without dense embeddings.</div>
+            </div>
+            <div class="scope-item">
+              <div class="scope-tag limitation">Limitation</div>
+              <div class="scope-title">Fixed Knowledge Domain</div>
+              <div class="scope-desc">Answers are retrieved from the 30-entry corpus; out-of-domain general knowledge falls back to suggestions.</div>
+            </div>
+            <div class="scope-item">
+              <div class="scope-tag future">Future Scope</div>
+              <div class="scope-title">Dense Embeddings &amp; Vector DB</div>
+              <div class="scope-desc">Integrate Word2Vec, GloVe, or local MiniLM embeddings with Annoy/FAISS for dense semantic indexing.</div>
+            </div>
+            <div class="scope-item">
+              <div class="scope-tag future">Future Scope</div>
+              <div class="scope-title">Generative Neural Synthesis</div>
+              <div class="scope-desc">Connect small quantized local generative models (e.g., Llama.cpp / Mistral) for fluid answer rephrasing.</div>
+            </div>
+            <div class="scope-item">
+              <div class="scope-tag future">Future Scope</div>
+              <div class="scope-title">Multilingual &amp; Voice Interaction</div>
+              <div class="scope-desc">Add offline Web Speech API recognition and regional language translation for broader accessibility.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- History Conversation Modal -->
+  <div class="modal-overlay" id="history-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 class="modal-title" id="modal-chat-title">Conversation Details</h3>
+          <span class="modal-subtitle" id="modal-chat-meta">Date: -</span>
+        </div>
+        <button class="btn-close" id="btn-close-modal" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-chat-body">
+        <!-- Messages rendered dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="btn-modal-close-action">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

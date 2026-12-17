@@ -1,0 +1,87 @@
+{
+  "greeting": {
+    "patterns": [
+      "hello",
+      "hi",
+      "hey",
+      "helo",
+      "good morning",
+      "good afternoon",
+      "good evening",
+      "greetings"
+    ],
+    "responses": [
+      "Hello! Welcome to the NLP Knowledge Assistant. How can I help you today?",
+      "Hi there! I'm ready to answer your questions about NLP, AI, and Machine Learning.",
+      "Greetings! Ask me anything about Artificial Intelligence, Machine Learning algorithms, or NLP."
+    ]
+  },
+  "how_are_you": {
+    "patterns": [
+      "how are you",
+      "how are you doing",
+      "how r u",
+      "how are things",
+      "how is it going",
+      "are you doing well",
+      "how have you been",
+      "hope you are well"
+    ],
+    "responses": [
+      "I'm operating smoothly and ready to assist you with AI, ML, and NLP concepts!",
+      "I'm doing great, thank you! Eager to explore natural language and machine learning topics with you.",
+      "All systems operational! How can I assist your learning today?"
+    ]
+  },
+  "who_are_you": {
+    "patterns": [
+      "who are you",
+      "what are you",
+      "tell me about yourself",
+      "what is your name",
+      "who created you",
+      "what can you do",
+      "are you an ai",
+      "what is this project"
+    ],
+    "responses": [
+      "I am an AI-based knowledge Assistant built using Python, NLTK, scikit-learn, and Flask to demonstrate NLP text processing and intent recognition.",
+      "I am an NLP demonstration chatbot designed to answer questions on Artificial Intelligence and Machine Learning while tracking pipeline stages.",
+      "I am an intelligent conversational assistant created for college project review, showcasing tokenization, TF-IDF, intent classification, and conversation memory."
+    ]
+  },
+  "thanks": {
+    "patterns": [
+      "thank you",
+      "thanks",
+      "thanks a lot",
+      "thx",
+      "thank you so much",
+      "appreciate it",
+      "many thanks",
+      "great thanks"
+    ],
+    "responses": [
+      "You're very welcome! Let me know if you'd like to explore any related topics.",
+      "Glad I could help! Feel free to ask more questions anytime.",
+      "Happy to assist! Keep exploring the world of AI and Machine Learning."
+    ]
+  },
+  "goodbye": {
+    "patterns": [
+      "bye",
+      "goodbye",
+      "see you later",
+      "bye bye",
+      "cya",
+      "talk to you later",
+      "farewell",
+      "have a good day"
+    ],
+    "responses": [
+      "Goodbye! Best of luck with your study and exploration of AI & NLP!",
+      "Farewell! Feel free to return anytime you want to review machine learning concepts.",
+      "Have a great day ahead! Happy learning!"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "question": "How does learning from labeled examples work?",
+    "expected_topic": "Supervised Learning",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What is learning without labeled answers?",
+    "expected_topic": "Unsupervised Learning",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How does an agent learn by receiving rewards?",
+    "expected_topic": "Reinforcement Learning",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What is overfitting and underfitting?",
+    "expected_topic": "Overfitting and Underfitting",
+    "expected_status": "matched"
+  },
+  {
+    "question": "Why should a dataset have separate training and testing portions?",
+    "expected_topic": "Train Test Split",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How are precision and recall different?",
+    "expected_topic": "Accuracy, Precision and Recall",
+    "expected_status": "matched"
+  },
+  {
+    "question": "Explain the confusion matrix with TP, FP, TN, and FN",
+    "expected_topic": "Confusion Matrix",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How are connected artificial neurons organized?",
+    "expected_topic": "Artificial Neural Networks",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How does gradient descent work?",
+    "expected_topic": "Gradient Descent",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What are loss functions?",
+    "expected_topic": "Loss Functions",
+    "expected_status": "matched"
+  },
+  {
+    "question": "Explain the Self-Attention mechanism in Transformers",
+    "expected_topic": "Transformers and Attention",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What is the process of splitting text into tokens?",
+    "expected_topic": "Tokenization",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What is Part-of-Speech tagging?",
+    "expected_topic": "Part-of-Speech (POS) Tagging",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What is Named Entity Recognition?",
+    "expected_topic": "Named Entity Recognition (NER)",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How can a system determine whether a review is positive or negative?",
+    "expected_topic": "Sentiment Analysis",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What does TF-IDF measure in a document?",
+    "expected_topic": "TF-IDF",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How can a model reuse knowledge from a previously trained task?",
+    "expected_topic": "Transfer Learning",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How are conversational assistants built to answer user questions?",
+    "expected_topic": "Chatbots and Conversational AI",
+    "expected_status": "matched"
+  },
+  {
+    "question": "How does a chatbot identify what the user wants?",
+    "expected_topic": "Intent Recognition",
+    "expected_status": "matched"
+  },
+  {
+    "question": "What is the best recipe for chocolate cake?",
+    "expected_topic": null,
+    "expected_status": "unanswered"
+  },
+  {
+    "question": "What time does the local library close?",
+    "expected_topic": null,
+    "expected_status": "unanswered"
+  },
+  {
+    "question": "Who won the latest football championship?",
+    "expected_topic": null,
+    "expected_status": "unanswered"
+  }
+]
