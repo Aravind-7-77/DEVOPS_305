@@ -38,7 +38,7 @@ except Exception:
         "yours", "yourself", "yourselves", "he", "him", "his", "himself", "she",
         "her", "hers", "herself", "it", "its", "itself", "they", "them", "their",
         "theirs", "themselves", "what", "which", "who", "whom", "this", "that",
-        "these", "those", "am", "is", "are", "was", "were", "be", "been", "being",
+        "these", "can","those", "am", "is", "are", "was", "were", "be", "been", "being",
         "have", "has", "had", "having", "do", "does", "did", "doing", "a", "an",
         "the", "and", "but", "if", "or", "because", "as", "until", "while", "of",
         "at", "by", "for", "with", "about", "against", "between", "into", "through",
